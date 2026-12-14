@@ -1,10 +1,10 @@
 {
   "latestErrorEvent": {
     "code": "TYPE-001",
-    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"/home/vatsa/.nvm/versions/node/v24.20.0/bin/node /home/vatsa/Desktop/ilovepdf-mern/Admin/node_modules/typescript/bin/tsc --project /home/vatsa/Desktop/ilovepdf-mern/Admin/node_modules/.federation/tsconfig.cb24255cb5c76e4e698175f54abac338.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
+    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"/home/vatsa/.nvm/versions/node/v24.20.0/bin/node /home/vatsa/Desktop/ilovepdf-mern/Admin/node_modules/typescript/bin/tsc --project /home/vatsa/Desktop/ilovepdf-mern/Admin/node_modules/.federation/tsconfig.18e47e7becaaaa82316ca0c4315249ea.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
     "args": {
-      "cmd": "/home/vatsa/.nvm/versions/node/v24.20.0/bin/node /home/vatsa/Desktop/ilovepdf-mern/Admin/node_modules/typescript/bin/tsc --project /home/vatsa/Desktop/ilovepdf-mern/Admin/node_modules/.federation/tsconfig.cb24255cb5c76e4e698175f54abac338.json"
+      "cmd": "/home/vatsa/.nvm/versions/node/v24.20.0/bin/node /home/vatsa/Desktop/ilovepdf-mern/Admin/node_modules/typescript/bin/tsc --project /home/vatsa/Desktop/ilovepdf-mern/Admin/node_modules/.federation/tsconfig.18e47e7becaaaa82316ca0c4315249ea.json"
     },
-    "timestamp": 1795368287138
+    "timestamp": 1797084118911
   }
 }

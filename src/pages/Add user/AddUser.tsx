@@ -1,11 +1,11 @@
-import { Button, Box, Dialog, DialogActions, DialogTitle, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, TextField, Typography, Autocomplete, DialogContent, Alert, Grid, InputAdornment, IconButton } from '@mui/material';
+import { Button, Box, Dialog, DialogActions, DialogTitle, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, TextField, Typography, Autocomplete, DialogContent, Alert, Grid, InputAdornment, IconButton, Tooltip } from '@mui/material';
 import { useEffect, useState } from 'react'
 import type { userTypes } from '../../types/users.types';
 import PersonAddAltIcon from '@mui/icons-material/PersonAddAlt';
 import api from '../../api services/api';
 import type { severityType } from '../../types/common.types';
 import { DataGrid } from '@mui/x-data-grid';
-import Sidebar from '../../componnets/Sidebar';
+import Sidebar from '../../componnets/layouts/Sidebar';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -35,6 +35,8 @@ function AddUser() {
     const [file, setFile] = useState<File | null>(null);
     const [showDelete, setShowDelete] = useState<boolean>(false);
     const [deleteID, setDeleteId] = useState<string>("");
+    const [updateId, setUpdateId] = useState<string>("");
+    const [editFlag, setEditFlag] = useState<boolean>(false);
 
     const columnsActions = {
         field: "actions",
@@ -44,15 +46,69 @@ function AddUser() {
         filterable: false,
         renderCell: (params: any) => (
             <>
-                <IconButton aria-label="Edit" size="small">
-                    <EditSquareIcon />
-                </IconButton>
+                <Tooltip title="Edit user" placement="top">
+                    <IconButton aria-label="Edit" size="small">
+                        <EditSquareIcon onClick={() => { handleEditUser(params.row) }} />
+                    </IconButton>
+                </Tooltip>
                 <IconButton aria-label="Delete" size="small">
                     <DeleteIcon onClick={() => { setDeleteId(params.row.id); setShowDelete(true); }} />
                 </IconButton>
             </>
         )
     };
+
+    // for editing the user
+    const handleEditUser = (row: Record<string, any>) => {
+        setUpdateId(row.id);
+        setEditFlag(true);
+        setShowAddUser(true);
+        setComponentData({
+            user_name: row.user_name,
+            user_role: row.user_role,
+            status: row.status,
+            email: row.email,
+            password: row.password,
+            contact_number: row.contact_number,
+            type: "single"
+        })
+    };
+
+    // for updating the user details;
+    const update_user_fn = async () => {
+        try {
+            const responseData = await api.patch(`/update_user/${updateId}`, componentData);
+            if (responseData) {
+                setLoading(false);
+                setShowResponse(true);
+                setResponseMessage(responseData.message || "");
+                const type: string = responseData.type.toLowerCase();
+                if (["success", "error", "warning", "info"].includes(type)) {
+                    setResponseType(type as severityType);
+                };
+                setTimeout(() => {
+                    setShowResponse(false);
+                    if (type === "success") {
+                        setShowAddUser(false);
+                        setComponentData({
+                            user_name: "",
+                            user_role: "",
+                            status: "",
+                            email: "",
+                            password: "",
+                            contact_number: "",
+                            type: "single"
+                        })
+                        fetch_users_data();
+                    }
+                }, 3000);
+            }
+        } catch (error: any) {
+            setLoading(false)
+            setShowResponse(true);
+            setResponseMessage(error.message || "");
+        }
+    }
 
     //  function to create the user
     const createUser_fn = async () => {
@@ -76,12 +132,23 @@ function AddUser() {
                     setShowResponse(false);
                     if (type === "success") {
                         setShowAddUser(false);
+                        setComponentData({
+                            user_name: "",
+                            user_role: "",
+                            status: "",
+                            email: "",
+                            password: "",
+                            contact_number: "",
+                            type: "single"
+                        })
                         fetch_users_data();
                     }
                 }, 3000);
             }
         } catch (error: any) {
             setLoading(false)
+            setShowResponse(true);
+            setResponseMessage(error.message || "");
         };
     };
 
@@ -161,7 +228,7 @@ function AddUser() {
                                 textDecoration: item === "email" ? "underline" : "none",
                                 color:
                                     item === "status"
-                                        ? params.value === "active"
+                                        ? params.value === "active" || params.value === "Active"
                                             ? "green"
                                             : "red"
                                         : "inherit",
@@ -224,7 +291,7 @@ function AddUser() {
 
                 <Dialog
                     open={showAddUser}
-                    onClose={() => { setShowAddUser(false) }}
+                    onClose={() => { setShowAddUser(false); }}
                 >
                     <DialogTitle>Add user</DialogTitle>
                     <DialogContent>
@@ -245,7 +312,7 @@ function AddUser() {
                                     row
                                 >
                                     <FormControlLabel value="single" control={<Radio />} label="Single user" />
-                                    <FormControlLabel value="bulk" control={<Radio />} label="Bulk user" />
+                                    {!editFlag && <FormControlLabel value="bulk" control={<Radio />} label="Bulk user" />}
                                 </RadioGroup>
                             </FormControl>
                         </Box>
@@ -341,7 +408,7 @@ function AddUser() {
                         </>}
 
 
-                        {componentData.type !== "single" &&
+                        {(componentData.type !== "single") &&
                             <>
                                 <Alert severity="info" >
                                     Please refer above excel file for the sample data and columns
@@ -362,7 +429,7 @@ function AddUser() {
                     </DialogContent>
                     <DialogActions>
                         <Button id="btn" variant="contained" onClick={cancel_fn} sx={{ textTransform: "capitalize" }}>Cancel</Button>
-                        <Button id="btn" loading={loading} variant="contained" onClick={createUser_fn} sx={{ textTransform: "capitalize" }}>Confirm</Button>
+                        <Button id="btn" loading={loading} variant="contained" onClick={editFlag ? update_user_fn : createUser_fn} sx={{ textTransform: "capitalize" }}>{editFlag ? "Update" : "Create"}</Button>
                     </DialogActions>
                 </Dialog>
 

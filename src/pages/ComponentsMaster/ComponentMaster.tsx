@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import api from '../../api services/api';
 import DeleteIcon from '@mui/icons-material/Delete';
 import type { component_master_type, rowsData, severityType, responseDataType } from '../../types/component_master_types';
-import Sidebar from '../../componnets/Sidebar';
+import Sidebar from '../../componnets/layouts/Sidebar';
 
 function ComponentMaster() {
 
