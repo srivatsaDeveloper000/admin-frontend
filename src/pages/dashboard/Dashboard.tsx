@@ -1,8 +1,8 @@
-import { Container, Box, Dialog, DialogContentText, CircularProgress } from '@mui/material';
+import {  Box, Dialog, DialogContentText, CircularProgress } from '@mui/material';
 import { useEffect, useState } from 'react'
 import ColumnBar from '../../charts/ColumnBar';
 import api from '../../api services/api';
-import Sidebar from '../../componnets/Sidebar';
+import Sidebar from '../../componnets/layouts/Sidebar';
 
 function Dashboard() {
 
@@ -31,7 +31,7 @@ function Dashboard() {
                     setShowErrors(true);
                 }, 3000);
             }
-        }
+        }   
         fetchData()
         return () => { };
     }, []);
