@@ -5,7 +5,7 @@ import PersonAddAltIcon from '@mui/icons-material/PersonAddAlt';
 import api from '../../api services/api';
 import type { severityType } from '../../types/common.types';
 import { DataGrid } from '@mui/x-data-grid';
-import Sidebar from '../../componnets/layouts/Sidebar';
+import PageLayout from '../../componnets/layouts/PageLayout';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -259,19 +259,7 @@ function AddUser() {
     }
 
     return (
-        <Box sx={{
-            display: "flex"
-        }}>
-            <Box sx={{
-                width: "3%",
-                backgroundColor: "green",
-                height: "100vh"
-            }}>
-                <Sidebar />
-            </Box>
-            <Box sx={{
-                flex: 1,
-            }}>
+        <PageLayout>
                 <Box sx={{ display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
                     <Typography variant="h5">Add user</Typography>
                     <Button id="btn" variant="contained" onClick={() => { setShowAddUser(true) }} startIcon={<PersonAddAltIcon />}>Add user</Button>
@@ -461,8 +449,7 @@ function AddUser() {
                         </Button>
                     </DialogActions>
                 </Dialog>
-            </Box >
-        </Box>
+        </PageLayout>
     )
 }
 

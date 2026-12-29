@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import api from '../../api services/api';
 import DeleteIcon from '@mui/icons-material/Delete';
 import type { component_master_type, rowsData, severityType, responseDataType } from '../../types/component_master_types';
-import Sidebar from '../../componnets/layouts/Sidebar';
+import PageLayout from '../../componnets/layouts/PageLayout';
 
 function ComponentMaster() {
 
@@ -139,21 +139,7 @@ function ComponentMaster() {
     }
 
     return (
-        <Box sx={{
-            display: "flex"
-        }}>
-            <Box sx={{
-                width: "3%",
-                backgroundColor: "green",
-                height: "100vh"
-            }}>
-                <Sidebar />
-            </Box>
-            <Box sx={{
-                flex: 1,
-                height: "100vh",
-                padding: "20px",
-            }}>
+        <PageLayout>
                 <Box sx={{
                     display: "flex",
                     justifyContent: "space-between",
@@ -176,7 +162,6 @@ function ComponentMaster() {
                         columns={[...columns, ...columnsActions]}
                     />
                 </Box>
-            </Box>
 
             <Dialog
                 open={showAddComponent}
@@ -269,7 +254,7 @@ function ComponentMaster() {
                     }}>Confirm</Button>
                 </DialogActions>
             </Dialog>
-        </Box>
+        </PageLayout>
     )
 }
 
